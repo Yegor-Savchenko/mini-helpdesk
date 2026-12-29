@@ -2,7 +2,14 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, StringConstraints
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    model_validator,
+)
 
 Priority = Literal["low", "medium", "high"]
 Status = Literal["OPEN", "IN_PROGRESS", "CLOSED"]
@@ -35,3 +42,29 @@ class IssueOut(BaseModel):
     priority: Priority
     assignee_id: int | None
     created_at: str
+
+
+UserId = Annotated[int, Field(strict=True, ge=1, le=2)]
+
+
+class IssuePatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    # Defaults are only sentinels for omitted fields; explicit null is invalid
+    # for non-nullable annotations. Only model_fields_set is used for writes.
+    title: Title = Field(default=None)
+    description: Description = Field(default=None)
+    priority: Priority = Field(default=None)
+    assignee_id: UserId | None = None
+
+    @model_validator(mode="after")
+    def require_changes(self):
+        if not self.model_fields_set:
+            raise ValueError("Передайте хоча б одне поле для оновлення")
+        return self
+
+
+class StatusPatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: Status
