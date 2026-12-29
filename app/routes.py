@@ -28,6 +28,7 @@ from app.services import (
     patch_issue,
     patch_status,
 )
+from app.triage import TriageResponse
 
 router = APIRouter()
 IssueId = Annotated[int, Path(gt=0)]
@@ -103,3 +104,11 @@ def comments(id: IssueId, request: Request):
         return list_comments(request.app.state.db_path, id)
     except IssueNotFound as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@router.post("/issues/{id}/triage", response_model=TriageResponse)
+def triage_issue(id: IssueId, request: Request):
+    issue = get_issue(request.app.state.db_path, id)
+    if issue is None:
+        raise HTTPException(status_code=404, detail="Заявку не знайдено")
+    return request.app.state.triage.run(id, issue["title"], issue["description"]).response
