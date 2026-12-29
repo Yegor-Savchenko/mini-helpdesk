@@ -5,13 +5,23 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Path, Request
 
 from app.database import list_users
-from app.schemas import IssueCreate, IssueOut, IssuePatch, StatusPatch
+from app.schemas import (
+    CommentCreate,
+    CommentOut,
+    IssueCreate,
+    IssueOut,
+    IssuePatch,
+    StatusPatch,
+)
 from app.services import (
     IssueConflict,
     IssueNotFound,
     UnknownAssignee,
+    UnknownAuthor,
+    create_comment,
     create_issue,
     get_issue,
+    list_comments,
     list_issues,
     patch_issue,
     patch_status,
@@ -71,3 +81,23 @@ def update_status(id: IssueId, data: StatusPatch, request: Request):
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except IssueConflict as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@router.post("/issues/{id}/comments", status_code=201, response_model=CommentOut)
+def post_comment(id: IssueId, data: CommentCreate, request: Request):
+    try:
+        return create_comment(request.app.state.db_path, id, data)
+    except UnknownAuthor as exc:
+        raise HTTPException(status_code=422, detail=[{
+            "loc": ["body", "author_id"], "msg": str(exc), "type": "value_error",
+        }]) from exc
+    except IssueNotFound as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
+@router.get("/issues/{id}/comments", response_model=list[CommentOut])
+def comments(id: IssueId, request: Request):
+    try:
+        return list_comments(request.app.state.db_path, id)
+    except IssueNotFound as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc

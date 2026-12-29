@@ -84,3 +84,27 @@ def read_issue(db_path, issue_id):
             "SELECT * FROM issues WHERE id = ?", (issue_id,)
         ).fetchone()
         return dict(row) if row is not None else None
+
+
+def user_exists(connection, user_id):
+    return connection.execute(
+        "SELECT 1 FROM users WHERE id = ?", (user_id,)
+    ).fetchone() is not None
+
+
+def insert_comment(connection, issue_id, author_id, text, created_at):
+    cursor = connection.execute(
+        "INSERT INTO comments (issue_id, author_id, text, created_at) VALUES (?, ?, ?, ?)",
+        (issue_id, author_id, text, created_at),
+    )
+    row = connection.execute(
+        "SELECT * FROM comments WHERE id = ?", (cursor.lastrowid,)
+    ).fetchone()
+    return dict(row)
+
+
+def read_comments(connection, issue_id):
+    return [dict(row) for row in connection.execute(
+        "SELECT * FROM comments WHERE issue_id = ? ORDER BY created_at ASC, id ASC",
+        (issue_id,),
+    )]

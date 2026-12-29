@@ -68,3 +68,24 @@ class StatusPatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     status: Status
+
+
+CommentText = Annotated[
+    str, StringConstraints(strict=True, min_length=1, max_length=1000),
+    BeforeValidator(trim_string),
+]
+
+
+class CommentCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    author_id: UserId
+    text: CommentText
+
+
+class CommentOut(BaseModel):
+    id: int
+    issue_id: int
+    author_id: int
+    text: str
+    created_at: str

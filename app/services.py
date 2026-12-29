@@ -2,8 +2,16 @@
 
 from datetime import UTC, datetime
 
-from app.database import connect, insert_issue, read_issue, read_issues
-from app.schemas import IssueCreate, IssuePatch, StatusPatch
+from app.database import (
+    connect,
+    insert_comment,
+    insert_issue,
+    read_comments,
+    read_issue,
+    read_issues,
+    user_exists,
+)
+from app.schemas import CommentCreate, IssueCreate, IssuePatch, StatusPatch
 
 
 def utc_now():
@@ -86,3 +94,24 @@ def patch_status(db_path, issue_id, data: StatusPatch):
                 "UPDATE issues SET status = ? WHERE id = ?", (data.status, issue_id)
             )
         return _require_issue(connection, issue_id)
+
+
+class UnknownAuthor(Exception):
+    pass
+
+
+def create_comment(db_path, issue_id, data: CommentCreate):
+    with connect(db_path) as connection:
+        connection.execute("BEGIN IMMEDIATE")
+        if not user_exists(connection, data.author_id):
+            raise UnknownAuthor("Невідомий автор")
+        _require_issue(connection, issue_id)
+        return insert_comment(
+            connection, issue_id, data.author_id, data.text, utc_now()
+        )
+
+
+def list_comments(db_path, issue_id):
+    with connect(db_path) as connection:
+        _require_issue(connection, issue_id)
+        return read_comments(connection, issue_id)
