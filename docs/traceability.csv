@@ -1,0 +1,20 @@
+﻿FR,US,AC,Component/API,Future test,Status
+FR-01,US-01,AC-01-01,POST /issues,test_create_defaults,planned
+FR-01,US-01,AC-01-02,POST /issues,test_create_short_title,planned
+FR-01,US-01,AC-01-03,POST /issues,test_create_boundaries,planned
+FR-02,US-02,AC-02-01,GET /issues; GET /issues/{id},test_filter_and_order,planned
+FR-02,US-02,AC-02-02,GET /issues; GET /issues/{id},test_empty_and_missing,planned
+FR-02,US-02,AC-02-03,GET /issues; GET /issues/{id},test_get_and_invalid_filter,planned
+FR-03,US-03,AC-03-01,PATCH /issues/{id},test_patch_only_sent,planned
+FR-03,US-03,AC-03-02,PATCH /issues/{id},test_patch_atomic,planned
+FR-03,US-03,AC-03-03,PATCH /issues/{id},test_patch_closed_and_invalid_fields,planned
+FR-04,US-04,AC-04-01,PATCH /issues/{id}/status,test_allowed_transitions,planned
+FR-04,US-04,AC-04-02,PATCH /issues/{id}/status,test_forbidden_transitions,planned
+FR-04,US-04,AC-04-03,PATCH /issues/{id}/status,test_same_status,planned
+FR-05,US-05,AC-05-01,PATCH /issues/{id}; GET /users,test_assign_and_unassign,planned
+FR-05,US-05,AC-05-02,PATCH /issues/{id}; GET /users,test_invalid_assignee_and_closed,planned
+FR-06,US-06,AC-06-01,POST /issues/{id}/comments; GET /issues/{id}/comments,test_comment_create_list_closed,planned
+FR-06,US-06,AC-06-02,POST /issues/{id}/comments; GET /issues/{id}/comments,test_comment_validation_boundaries,planned
+FR-06,US-06,AC-06-03,POST /issues/{id}/comments; GET /issues/{id}/comments,test_comment_missing_issue_and_empty,planned
+FR-07,US-07,AC-07-01,Database; POST/PATCH/GET /issues; POST/GET comments,test_persistence_restart,planned
+FR-07,US-07,AC-07-02,Database; POST/PATCH/GET /issues; POST/GET comments,test_failed_patch_persistence,planned
