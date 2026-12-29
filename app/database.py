@@ -55,3 +55,32 @@ def list_users(db_path):
         return [dict(row) for row in connection.execute(
             "SELECT id, name FROM users ORDER BY id"
         )]
+
+
+def insert_issue(db_path, title, description, priority, created_at):
+    with connect(db_path) as connection:
+        cursor = connection.execute(
+            "INSERT INTO issues (title, description, priority, created_at) VALUES (?, ?, ?, ?)",
+            (title, description, priority, created_at),
+        )
+        row = connection.execute(
+            "SELECT * FROM issues WHERE id = ?", (cursor.lastrowid,)
+        ).fetchone()
+        return dict(row)
+
+
+def read_issues(db_path):
+    with connect(db_path) as connection:
+        return [dict(row) for row in connection.execute(
+            "SELECT * FROM issues ORDER BY created_at ASC, id ASC"
+        )]
+
+
+def read_issue(db_path, issue_id):
+    if issue_id > 2**63 - 1:
+        return None
+    with connect(db_path) as connection:
+        row = connection.execute(
+            "SELECT * FROM issues WHERE id = ?", (issue_id,)
+        ).fetchone()
+        return dict(row) if row is not None else None
