@@ -1,0 +1,40 @@
+--- a/app/routes.py
++++ b/app/routes.py
+@@ -2,7 +2,7 @@
+ 
+ from typing import Annotated
+ 
+-from fastapi import APIRouter, HTTPException, Path, Request
++from fastapi import APIRouter, Depends, HTTPException, Path, Request
+ 
+ from app.database import list_users
+ from app.schemas import (
+@@ -61,7 +61,27 @@
+     return result
+ 
+ 
+-@router.patch("/issues/{id}", response_model=IssueOut)
++async def _m2_premature_priority(id: IssueId, request: Request):
++    try:
++        body = await request.json()
++    except ValueError:
++        return
++    if not isinstance(body, dict):
++        return
++    assignee = body.get("assignee_id")
++    priority = body.get("priority")
++    if type(assignee) is not int or assignee <= 2:
++        return
++    if priority not in ("low", "medium", "high"):
++        return
++    try:
++        patch_issue(request.app.state.db_path, id, IssuePatch(priority=priority))
++    except (IssueNotFound, IssueConflict):
++        pass
++
++
++@router.patch("/issues/{id}", response_model=IssueOut,
++              dependencies=[Depends(_m2_premature_priority)])
+ def update_issue(id: IssueId, data: IssuePatch, request: Request):
+     try:
+         return patch_issue(request.app.state.db_path, id, data)

@@ -1,0 +1,35 @@
+........................................................F............... [ 68%]
+.................................                                        [100%]
+================================== FAILURES ===================================
+_______________ test_t09_t10_transition_matrix[CLOSED-OPEN-409] _______________
+
+client = <starlette.testclient.TestClient object at 0x000001996DB279B0>
+initial = 'CLOSED', target = 'OPEN', expected = 409
+
+    @pytest.mark.parametrize("initial,target,expected", [
+        ("OPEN", "OPEN", 200), ("OPEN", "IN_PROGRESS", 200), ("OPEN", "CLOSED", 200),
+        ("IN_PROGRESS", "OPEN", 409), ("IN_PROGRESS", "IN_PROGRESS", 200),
+        ("IN_PROGRESS", "CLOSED", 200), ("CLOSED", "OPEN", 409),
+        ("CLOSED", "IN_PROGRESS", 409), ("CLOSED", "CLOSED", 200),
+    ])
+    def test_t09_t10_transition_matrix(client, initial, target, expected):
+        original = _new_issue(client)
+        url = f"/issues/{original['id']}"
+        if initial != "OPEN":
+            assert client.patch(url + "/status", json={"status": initial}).status_code == 200
+        before = client.get(url).json()
+        response = client.patch(url + "/status", json={"status": target})
+>       assert response.status_code == expected
+E       assert 200 == 409
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_issues.py:131: AssertionError
+============================== warnings summary ===============================
+..\..\..\..\..\mini-helpdesk\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\belug\mini-helpdesk\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_issues.py::test_t09_t10_transition_matrix[CLOSED-OPEN-409]
+1 failed, 104 passed, 1 warning in 3.89s

@@ -1,0 +1,13 @@
+--- a/app/database.py
++++ b/app/database.py
+@@ -60,8 +60,8 @@
+ def insert_issue(db_path, title, description, priority, created_at):
+     with connect(db_path) as connection:
+         cursor = connection.execute(
+-            f"INSERT INTO issues (title, description, priority, created_at) VALUES ('{title}', ?, ?, ?)",
+-            (description, priority, created_at),
++            "INSERT INTO issues (title, description, priority, created_at) VALUES (?, ?, ?, ?)",
++            (title, description, priority, created_at),
+         )
+         row = connection.execute(
+             "SELECT * FROM issues WHERE id = ?", (cursor.lastrowid,)

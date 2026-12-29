@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.193" timestamp="2026-12-29T13:52:22.711326+01:00" hostname="Bravo15"><testcase classname="tests.test_issues" name="test_t09_t10_transition_matrix[CLOSED-OPEN-409]" time="0.052"><failure message="assert 200 == 409&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x0000024EDF765160&gt;
+initial = 'CLOSED', target = 'OPEN', expected = 409
+
+    @pytest.mark.parametrize("initial,target,expected", [
+        ("OPEN", "OPEN", 200), ("OPEN", "IN_PROGRESS", 200), ("OPEN", "CLOSED", 200),
+        ("IN_PROGRESS", "OPEN", 409), ("IN_PROGRESS", "IN_PROGRESS", 200),
+        ("IN_PROGRESS", "CLOSED", 200), ("CLOSED", "OPEN", 409),
+        ("CLOSED", "IN_PROGRESS", 409), ("CLOSED", "CLOSED", 200),
+    ])
+    def test_t09_t10_transition_matrix(client, initial, target, expected):
+        original = _new_issue(client)
+        url = f"/issues/{original['id']}"
+        if initial != "OPEN":
+            assert client.patch(url + "/status", json={"status": initial}).status_code == 200
+        before = client.get(url).json()
+        response = client.patch(url + "/status", json={"status": target})
+&gt;       assert response.status_code == expected
+E       assert 200 == 409
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+tests\test_issues.py:131: AssertionError</failure></testcase></testsuite></testsuites>

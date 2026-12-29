@@ -1,0 +1,30 @@
+Перевірка назв відстежуваних файлів (не повний пошук секретів).
+Файлів .env, приватних ключів за типовими назвами та БД за типовими розширеннями не виявлено.
+
+.agents/skills/tracker-slice/SKILL.md
+.agents/skills/tracker-slice/references/slices.md
+.gitignore
+LR2_demo.py
+README.md
+app/__init__.py
+app/database.py
+app/main.py
+app/routes.py
+app/schemas.py
+app/services.py
+docs/ai-log.md
+docs/api-contract.md
+docs/architecture.md
+docs/demo-lr2.txt
+docs/experiment-lr2.csv
+docs/lab-01.md
+docs/lab-02.md
+docs/requirements.md
+docs/traceability.csv
+reports/lr3/t-ai-draft.txt
+requirements-lock.txt
+tests/conftest.py
+tests/test_comments.py
+tests/test_issues.py
+tests/test_lr3_contract.py
+tests/test_scaffold.py

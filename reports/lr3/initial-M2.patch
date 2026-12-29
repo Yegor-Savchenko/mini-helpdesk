@@ -1,0 +1,15 @@
+--- a/app/services.py
++++ b/app/services.py
+@@ -71,6 +71,12 @@
+         if assignee is not None and connection.execute(
+             "SELECT 1 FROM users WHERE id = ?", (assignee,)
+         ).fetchone() is None:
++            if "priority" in changes:
++                connection.execute(
++                    "UPDATE issues SET priority = ? WHERE id = ? AND status = ?",
++                    (changes["priority"], issue_id, "OPEN"),
++                )
++                connection.commit()
+             raise UnknownAssignee("Невідомий виконавець")
+         issue = _require_issue(connection, issue_id)
+         if issue["status"] == "CLOSED":

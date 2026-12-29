@@ -1,0 +1,22 @@
+{
+  "R0": "e7e1f88bf0bdf0ada0546da06e808e75380c7893",
+  "T1": "35c4c91759a3eb6844b96441491501ed5b64d1f4",
+  "fixes": {
+    "M1": {
+      "file": "app/services.py",
+      "target": "tests/test_issues.py::test_t09_t10_transition_matrix[CLOSED-OPEN-409]",
+      "mutation_patch_sha256": "6eb434ea8246001c3218eade585ce4449304398f130dd0f00144567c4d6d0a8e",
+      "fix_patch_sha256": "0e9785e7d0808ab1f280d30108545f578458fe6c73d3c38e5761960580c1c72e",
+      "fixed_app_equals_R0": true,
+      "tests_unchanged": true
+    },
+    "M3": {
+      "file": "app/database.py",
+      "target": "tests/test_lr3_contract.py::test_lr3_title_roundtrip[O'Brien]",
+      "mutation_patch_sha256": "61d2631a144ecacd72b080ca43eb4904d2e8e5457e9a4c3510bf8b62b2e1bd7c",
+      "fix_patch_sha256": "54370dcffced352223b8fbec051769496e6ef05b0ffc686e156fbdfc8fe3fe74",
+      "fixed_app_equals_R0": true,
+      "tests_unchanged": true
+    }
+  }
+}

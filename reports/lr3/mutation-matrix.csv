@@ -1,0 +1,4 @@
+mutation,R0/T0 commit,T1 commit,T0 collected,T1 collected,T0 detected,T1 detected,T0 failing cases,T1 failing cases
+M1,e7e1f88bf0bdf0ada0546da06e808e75380c7893,35c4c91759a3eb6844b96441491501ed5b64d1f4,98,105,True,True,tests.test_issues::test_t09_t10_transition_matrix[CLOSED-OPEN-409],tests.test_issues::test_t09_t10_transition_matrix[CLOSED-OPEN-409]
+M2,e7e1f88bf0bdf0ada0546da06e808e75380c7893,35c4c91759a3eb6844b96441491501ed5b64d1f4,98,105,False,True,,tests.test_lr3_contract::test_lr3_rejected_priority_and_assignee; tests.test_lr3_contract::test_lr3_atomicity_after_restart
+M3,e7e1f88bf0bdf0ada0546da06e808e75380c7893,35c4c91759a3eb6844b96441491501ed5b64d1f4,98,105,False,True,,tests.test_lr3_contract::test_lr3_title_roundtrip[O'Brien]

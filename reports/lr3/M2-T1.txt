@@ -1,0 +1,63 @@
+........................................................................ [ 68%]
+..........................FF.....                                        [100%]
+================================== FAILURES ===================================
+___________________ test_lr3_rejected_priority_and_assignee ___________________
+
+client = <starlette.testclient.TestClient object at 0x0000019700B26470>
+
+    def test_lr3_rejected_priority_and_assignee(client):
+        """FR-05/FR-07, AC-05-02 and AC-07-02; LR3 M2."""
+        issue = _create(client)
+        url = f"/issues/{issue['id']}"
+        assert client.patch(url, json={"assignee_id": 1}).status_code == 200
+        before = client.get(url).json()
+        assert (before["priority"], before["assignee_id"]) == ("medium", 1)
+        rejected = client.patch(url, json={"priority": "high", "assignee_id": 999})
+        assert rejected.status_code == 422
+        assert any(e["loc"] == ["body", "assignee_id"] for e in rejected.json()["detail"])
+        after = client.get(url)
+        assert after.status_code == 200
+>       assert after.json() == before
+E       AssertionError: assert {'id': 1, 'ti...: 'OPEN', ...} == {'id': 1, 'ti...: 'OPEN', ...}
+E         
+E         Omitting 6 identical items, use -vv to show
+E         Differing items:
+E         {'priority': 'high'} != {'priority': 'medium'}
+E         Use -v to get more diff
+
+tests\test_lr3_contract.py:37: AssertionError
+______________________ test_lr3_atomicity_after_restart _______________________
+
+tmp_path = WindowsPath('C:/Users/belug/AppData/Local/Temp/pytest-of-belug/pytest-17/test_lr3_atomicity_after_resta0')
+
+    def test_lr3_atomicity_after_restart(tmp_path):
+        """FR-07, AC-07-02: persist neither change of rejected PATCH."""
+        db_path = tmp_path / "atomic.db"
+        with TestClient(create_app(db_path)) as client:
+            issue = _create(client)
+            url = f"/issues/{issue['id']}"
+            assert client.patch(url, json={"assignee_id": 2}).status_code == 200
+            before = client.get(url).json()
+            assert client.patch(url, json={"priority": "high", "assignee_id": 999}).status_code == 422
+        with TestClient(create_app(db_path)) as client:
+            after = client.get(url)
+            assert after.status_code == 200
+>           assert after.json() == before
+E           AssertionError: assert {'id': 1, 'ti...: 'OPEN', ...} == {'id': 1, 'ti...: 'OPEN', ...}
+E             
+E             Omitting 6 identical items, use -vv to show
+E             Differing items:
+E             {'priority': 'high'} != {'priority': 'medium'}
+E             Use -v to get more diff
+
+tests\test_lr3_contract.py:52: AssertionError
+============================== warnings summary ===============================
+..\..\..\..\..\mini-helpdesk\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\belug\mini-helpdesk\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_lr3_contract.py::test_lr3_rejected_priority_and_assignee - ...
+FAILED tests/test_lr3_contract.py::test_lr3_atomicity_after_restart - Asserti...
+2 failed, 103 passed, 1 warning in 5.38s

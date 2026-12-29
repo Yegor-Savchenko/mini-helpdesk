@@ -1,0 +1,11 @@
+--- a/app/services.py
++++ b/app/services.py
+@@ -48,7 +48,7 @@
+ ALLOWED_TRANSITIONS = {
+     "OPEN": {"OPEN", "IN_PROGRESS", "CLOSED"},
+     "IN_PROGRESS": {"IN_PROGRESS", "CLOSED"},
+-    "CLOSED": {"CLOSED"},
++    "CLOSED": {"CLOSED", "OPEN"},
+ }
+ 
+ 
