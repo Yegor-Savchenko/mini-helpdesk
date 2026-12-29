@@ -30,3 +30,11 @@
 - AC: AC-02-01–03 (фільтрація).
 - Сценарії: T04, T05, T06.
 - Предикати matches_status і matches_priority виконуються після A–C під час мікроексперименту ЛР2. Не генерувати гілку, призначену для самостійного виконання без AI.
+
+<!-- LR4-FR08-v1 -->
+## E. Рекомендація FR-08 (ЛР4)
+
+- Читати: docs/requirements.md, доповнення AC-08-01–06; docs/api-contract.md §10; методичка ЛР4 §2–5, §9.
+- Дозволені файли: app/triage.py, app/routes.py, app/main.py, app/triage_provider.py, tests/test_triage_rules.py, tests/test_triage_api.py, data/category_cards.json.
+- Сценарії: disabled, 404, валідна й хибна за змістом порада, усі порушення схеми, UTF-8 ліміт, timeout, unavailable, A1–A4, finish/lookup_card, невідома/повторна дія. Порівняти всі поля заявки та коментарі до й після кожного виклику. Старий T1 не змінювати.
+- Окремий етап оцінювання: scripts/evaluate_triage.py, reports/lr4/. Контрольні еталони не передавати класифікатору чи провайдеру.

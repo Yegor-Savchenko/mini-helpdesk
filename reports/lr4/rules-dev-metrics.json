@@ -1,0 +1,13 @@
+{
+  "category_ok": 4,
+  "priority_ok": 4,
+  "both_ok": 4,
+  "hit_at_2": 4,
+  "n": 4,
+  "commit": "a9da241545dbb755fc8596e1fcf326d20e64d473",
+  "provider_calls": 0,
+  "fallback_count": 4,
+  "raw_valid": "N/A",
+  "latency_median_ms": 0.07500000356230885,
+  "latency_max_ms": 0.15549999079667032
+}

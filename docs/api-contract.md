@@ -137,3 +137,14 @@
 Приклад запиту: GET /issues/1/comments.
 
 Приклад відповіді: 200 `[{"id":1,"issue_id":1,"author_id":1,"text":"Проблему перевірено","created_at":"2026-12-29T10:05:00Z"}]`.
+
+<!-- LR4-FR08-v1 -->
+## 10. `POST /issues/{id}/triage` (FR-08, ЛР4)
+
+Path: додатний цілий id; тіла й query немає. Для наявної заявки будь-якого стану — HTTP 200, для відсутньої — 404 до провайдера, невалідний id — 422. Формат успіху:
+
+```json
+{"issue_id":1,"suggestion":{"category":"frontend","priority":"low","summary":"Іконка зміщена, дії працюють."},"source":"rule_based","fallback_used":true,"error_code":"disabled","needs_review":true,"retrieved_card_ids":[],"latency_ms":0.2}
+```
+
+Suggestion: рівно три поля за AC-08-02. Зовнішні метадані визначає застосунок: source=mock/rule_based (llm зарезервовано для необов'язкового адаптера); за успіху провайдера fallback_used=false, error_code=null, за резервної відповіді true та disabled/timeout/unavailable/invalid_output. Час — невід'ємний, виміряний у мс. needs_review завжди true. retrieved_card_ids — тільки передані тексти, не результати автономного пошуку. Дії агента й лічильник спроб є внутрішніми метаданими. Ніяких змін заявки чи коментарів; PATCH залишається окремою дією. Приклади не є фактичними результатами запуску.
