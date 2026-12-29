@@ -11,6 +11,8 @@ from app.schemas import (
     IssueCreate,
     IssueOut,
     IssuePatch,
+    Priority,
+    Status,
     StatusPatch,
 )
 from app.services import (
@@ -47,8 +49,8 @@ def post_issue(data: IssueCreate, request: Request):
 
 
 @router.get("/issues", response_model=list[IssueOut])
-def issues(request: Request):
-    return list_issues(request.app.state.db_path)
+def issues(request: Request, status: Status | None = None, priority: Priority | None = None):
+    return list_issues(request.app.state.db_path, status, priority)
 
 
 @router.get("/issues/{id}", response_model=IssueOut)

@@ -22,8 +22,11 @@ def create_issue(db_path, data: IssueCreate):
     return insert_issue(db_path, data.title, data.description, data.priority, utc_now())
 
 
-def list_issues(db_path):
-    return read_issues(db_path)
+def list_issues(db_path, status=None, priority=None):
+    return [
+        issue for issue in read_issues(db_path)
+        if matches_status(issue, status) and matches_priority(issue, priority)
+    ]
 
 
 def get_issue(db_path, issue_id):
@@ -115,3 +118,11 @@ def list_comments(db_path, issue_id):
     with connect(db_path) as connection:
         _require_issue(connection, issue_id)
         return read_comments(connection, issue_id)
+
+
+def matches_status(issue, value):
+    return value is None or issue["status"] == value
+
+
+def matches_priority(issue, value):
+    return value is None or issue["priority"] == value

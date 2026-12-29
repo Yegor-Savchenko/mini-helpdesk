@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import create_app
+from app.services import matches_priority, matches_status
 
 
 def test_t01_minimal_issue(client):
@@ -185,3 +186,71 @@ def test_invalid_patch_atomic_after_restart(tmp_path):
         assert client.patch(url, json={"title": "Modified", "assignee_id": 3}).status_code == 422
     with TestClient(create_app(db_path)) as client:
         assert client.get(url).json() == original
+
+
+@pytest.mark.parametrize("predicate,field,current,other", [
+    (matches_status, "status", "OPEN", "CLOSED"),
+    (matches_priority, "priority", "high", "low"),
+])
+@pytest.mark.parametrize("mode,expected", [("none", True), ("same", True), ("other", False)])
+def test_filter_predicates(predicate, field, current, other, mode, expected):
+    issue = {field: current}
+    value = {"none": None, "same": current, "other": other}[mode]
+    assert predicate(issue, value) is expected
+    assert issue == {field: current}
+
+
+@pytest.fixture
+def filter_issues(client):
+    records = []
+    for index, (status, priority) in enumerate([
+        ("OPEN", "high"), ("OPEN", "low"),
+        ("CLOSED", "high"), ("IN_PROGRESS", "medium"),
+    ]):
+        response = client.post("/issues", json={"title": f"Issue {index}", "priority": priority})
+        assert response.status_code == 201
+        record = response.json()
+        if status != "OPEN":
+            response = client.patch(f"/issues/{record['id']}/status", json={"status": status})
+            assert response.status_code == 200
+            record = response.json()
+        records.append(record)
+    return records
+
+
+@pytest.mark.parametrize("params,indices", [
+    ({}, [0, 1, 2, 3]),
+    ({"status": "OPEN"}, [0, 1]),
+    ({"status": "CLOSED"}, [2]),
+    ({"status": "IN_PROGRESS"}, [3]),
+    ({"priority": "high"}, [0, 2]),
+    ({"priority": "low"}, [1]),
+    ({"priority": "medium"}, [3]),
+    ({"status": "OPEN", "priority": "high"}, [0]),
+    ({"status": "CLOSED", "priority": "low"}, []),
+])
+def test_t04_t05_t06_filters(client, filter_issues, params, indices):
+    response = client.get("/issues", params=params)
+    assert response.status_code == 200
+    assert response.json() == [filter_issues[i] for i in indices]
+    assert client.get("/issues").json() == filter_issues
+
+
+def test_t04_no_status_matches(client):
+    _new_issue(client)
+    response = client.get("/issues", params={"status": "CLOSED"})
+    assert response.status_code == 200
+    assert response.json() == []
+
+
+@pytest.mark.parametrize("params,field", [
+    ({"status": "open"}, "status"), ({"status": ""}, "status"),
+    ({"priority": "HIGH"}, "priority"), ({"priority": "urgent"}, "priority"),
+    ({"priority": ""}, "priority"),
+    ({"status": "OPEN", "priority": "invalid"}, "priority"),
+])
+def test_t04_t05_invalid_filters(client, filter_issues, params, field):
+    response = client.get("/issues", params=params)
+    assert response.status_code == 422
+    assert any(error["loc"] == ["query", field] for error in response.json()["detail"])
+    assert client.get("/issues").json() == filter_issues
