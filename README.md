@@ -55,3 +55,28 @@ python scripts/evaluate_triage.py --dataset dev
 ```
 
 Після фіксації версії правил та prompt у Git: `python scripts/evaluate_triage.py --dataset test`. Результати — `reports/lr4/rules-*.csv` та `rules-*-metrics.json`. Еталонні мітки читає лише оцінювач. Контрольний набір відкритий за методичкою; початкові правила калібровано на D01–D04, загальні правила взято з §2, контрольний прогін ще не проводився. Реальний провайдер не потрібен.
+
+<!-- LR4-final-readme -->
+## ЛР4 — AI-компонент та агент (офлайн)
+
+FR-08 реалізовано. Початкові результати правил зафіксовано до контрольного прогону; наведене вище формулювання про відсутність контрольного прогону є історичним. Для запуску з CMD після встановлення залежностей із requirements-lock.txt:
+
+```cmd
+set TRIAGE_PROVIDER=disabled
+set TRIAGE_ALGORITHM=base
+python -m uvicorn app.main:app --host 127.0.0.1
+```
+
+Swagger: http://127.0.0.1:8000/docs. POST /issues/{id}/triage не змінює заявку. Для агентного алгоритму перемикач `set TRIAGE_ALGORITHM=agent`; при disabled провайдер не викликається. Сценарний MockLLM передається через create_app у тестах і демонстрації; без ін’єкції mock повертає unavailable і fallback. Реальна модель не потрібна.
+
+```cmd
+python -m pytest -q
+python -m pytest tests/test_triage_api.py -q
+python -m pytest tests/test_triage_api.py -k "agent or base_provider_error or invalid_base_output" -q
+python -m ruff check app tests scripts --select E4,E7,E9,F,I
+python -m bandit -r app
+python scripts/evaluate_triage.py --dataset dev
+python scripts/evaluate_triage.py --dataset test
+```
+
+Щоб відтворити парні прогони агента й атаки без мережі, у чистій окремій копії репозиторію з checkout фінального коміту реалізації 794d3e1 (з копією LR4_evidence.py з фінального тегу) запустіть `python LR4_evidence.py`. Оцінювач і демонстрація перезаписують відповідні локальні звіти, тому для повторних дослідів використовуйте окрему копію, щоб зберегти початкові докази. [Звіт](docs/lab-04.md), [метрики](reports/lr4/), [тег lab04-triage](https://github.com/Yegor-Savchenko/mini-helpdesk/tree/lab04-triage).

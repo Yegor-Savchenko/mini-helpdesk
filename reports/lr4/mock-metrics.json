@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "model_quality": "N/A",
+  "cases": 9,
+  "provider_calls": 10,
+  "valid_raw": 9,
+  "raw_valid_rate": 0.9,
+  "fallback_count": 1,
+  "latency_median_ms": 0.13840000610798597,
+  "latency_max_ms": 0.2741000207606703
+}
