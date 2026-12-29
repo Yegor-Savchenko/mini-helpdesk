@@ -1,20 +1,20 @@
-﻿FR,US,AC,Component/API,Future test,Status
-FR-01,US-01,AC-01-01,POST /issues,test_create_defaults,planned
-FR-01,US-01,AC-01-02,POST /issues,test_create_short_title,planned
-FR-01,US-01,AC-01-03,POST /issues,test_create_boundaries,planned
-FR-02,US-02,AC-02-01,GET /issues; GET /issues/{id},test_filter_and_order,planned
-FR-02,US-02,AC-02-02,GET /issues; GET /issues/{id},test_empty_and_missing,planned
-FR-02,US-02,AC-02-03,GET /issues; GET /issues/{id},test_get_and_invalid_filter,planned
-FR-03,US-03,AC-03-01,PATCH /issues/{id},test_patch_only_sent,planned
-FR-03,US-03,AC-03-02,PATCH /issues/{id},test_patch_atomic,planned
-FR-03,US-03,AC-03-03,PATCH /issues/{id},test_patch_closed_and_invalid_fields,planned
-FR-04,US-04,AC-04-01,PATCH /issues/{id}/status,test_allowed_transitions,planned
-FR-04,US-04,AC-04-02,PATCH /issues/{id}/status,test_forbidden_transitions,planned
-FR-04,US-04,AC-04-03,PATCH /issues/{id}/status,test_same_status,planned
-FR-05,US-05,AC-05-01,PATCH /issues/{id}; GET /users,test_assign_and_unassign,planned
-FR-05,US-05,AC-05-02,PATCH /issues/{id}; GET /users,test_invalid_assignee_and_closed,planned
-FR-06,US-06,AC-06-01,POST /issues/{id}/comments; GET /issues/{id}/comments,test_comment_create_list_closed,planned
-FR-06,US-06,AC-06-02,POST /issues/{id}/comments; GET /issues/{id}/comments,test_comment_validation_boundaries,planned
-FR-06,US-06,AC-06-03,POST /issues/{id}/comments; GET /issues/{id}/comments,test_comment_missing_issue_and_empty,planned
-FR-07,US-07,AC-07-01,Database; POST/PATCH/GET /issues; POST/GET comments,test_persistence_restart,planned
-FR-07,US-07,AC-07-02,Database; POST/PATCH/GET /issues; POST/GET comments,test_failed_patch_persistence,planned
+﻿FR,US,AC,Component/API,Actual tests (pytest node IDs),Status,Slice
+FR-01,US-01,AC-01-01,POST /issues,tests/test_issues.py::test_t01_minimal_issue,passed in final suite (98 passed),A
+FR-01,US-01,AC-01-02,POST /issues,tests/test_issues.py::test_t02_title_boundaries,passed in final suite (98 passed),A
+FR-01,US-01,AC-01-03,POST /issues,tests/test_issues.py::test_t02_title_boundaries; tests/test_issues.py::test_create_rejects_invalid_input,passed in final suite (98 passed),A
+FR-02,US-02,AC-02-01,GET /issues; GET /issues/{id},tests/test_issues.py::test_t04_t05_t06_filters; tests/test_issues.py::test_t03_list_and_detail,passed in final suite (98 passed),A/D
+FR-02,US-02,AC-02-02,GET /issues; GET /issues/{id},tests/test_issues.py::test_t04_no_status_matches; tests/test_issues.py::test_t03_list_and_detail,passed in final suite (98 passed),A/D
+FR-02,US-02,AC-02-03,GET /issues; GET /issues/{id},tests/test_issues.py::test_t03_list_and_detail; tests/test_issues.py::test_t04_t05_invalid_filters,passed in final suite (98 passed),A/D
+FR-03,US-03,AC-03-01,PATCH /issues/{id},tests/test_issues.py::test_t07_partial_patch,passed in final suite (98 passed),B
+FR-03,US-03,AC-03-02,PATCH /issues/{id},tests/test_issues.py::test_t07_invalid_patch_is_atomic,passed in final suite (98 passed),B
+FR-03,US-03,AC-03-03,PATCH /issues/{id},tests/test_issues.py::test_closed_issue_cannot_be_edited; tests/test_issues.py::test_t14_invalid_patch_fields; tests/test_issues.py::test_t07_invalid_patch_is_atomic,passed in final suite (98 passed),B
+FR-04,US-04,AC-04-01,PATCH /issues/{id}/status,tests/test_issues.py::test_t09_t10_transition_matrix,passed in final suite (98 passed),B
+FR-04,US-04,AC-04-02,PATCH /issues/{id}/status,tests/test_issues.py::test_t09_t10_transition_matrix,passed in final suite (98 passed),B
+FR-04,US-04,AC-04-03,PATCH /issues/{id}/status,tests/test_issues.py::test_t09_t10_transition_matrix,passed in final suite (98 passed),B
+FR-05,US-05,AC-05-01,PATCH /issues/{id}; GET /users,tests/test_issues.py::test_t08_assignment,passed in final suite (98 passed),B
+FR-05,US-05,AC-05-02,PATCH /issues/{id}; GET /users,tests/test_issues.py::test_t08_assignment; tests/test_issues.py::test_closed_issue_cannot_be_edited,passed in final suite (98 passed),B
+FR-06,US-06,AC-06-01,POST /issues/{id}/comments; GET /issues/{id}/comments,tests/test_comments.py::test_t11_comment_creation_and_order; tests/test_comments.py::test_t12_comment_on_closed_issue,passed in final suite (98 passed),C
+FR-06,US-06,AC-06-02,POST /issues/{id}/comments; GET /issues/{id}/comments,tests/test_comments.py::test_t11_comment_text_boundaries; tests/test_comments.py::test_t11_invalid_comment,passed in final suite (98 passed),C
+FR-06,US-06,AC-06-03,POST /issues/{id}/comments; GET /issues/{id}/comments,tests/test_comments.py::test_t12_missing_issue_and_validation_precedence; tests/test_comments.py::test_t11_comment_creation_and_order,passed in final suite (98 passed),C
+FR-07,US-07,AC-07-01,Database; POST/PATCH/GET /issues; POST/GET comments,tests/test_issues.py::test_t13_persistence; tests/test_comments.py::test_t13_comment_persistence,passed in final suite (98 passed),A/C
+FR-07,US-07,AC-07-02,Database; POST/PATCH/GET /issues; POST/GET comments,tests/test_issues.py::test_t07_invalid_patch_is_atomic; tests/test_issues.py::test_invalid_patch_atomic_after_restart,passed in final suite (98 passed),B

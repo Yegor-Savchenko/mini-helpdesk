@@ -1,0 +1,25 @@
+Mini HelpDesk - LR2 live API demonstration
+GET /health -> 200
+GET /users -> 200
+POST /issues -> 201
+POST /issues -> 201
+POST /issues -> 201
+PATCH /issues/1 -> 200
+POST /issues/1/comments -> 201
+GET /issues/1/comments -> 200
+PATCH /issues/1/status -> 200
+PATCH /issues/1/status -> 200
+PATCH /issues/1/status -> 409
+GET /issues/1 -> 200
+GET /issues?status=OPEN -> 200
+  Demo IDs: [2, 3] (expected [2, 3])
+GET /issues?priority=high -> 200
+  Demo IDs: [1, 2] (expected [1, 2])
+GET /issues?status=OPEN&priority=high -> 200
+  Demo IDs: [2] (expected [2])
+PHASE 1 PASSED. Restart Uvicorn, then run LR2_demo.py verify.
+Phase 2: persistence check (run after restarting Uvicorn).
+GET /issues/1 -> 200
+GET /issues/1/comments -> 200
+GET /users -> 200
+PHASE 2 PASSED. Issue and comment persisted; two users remain.

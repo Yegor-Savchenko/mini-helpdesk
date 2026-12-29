@@ -1,2 +1,41 @@
-# mini-helpdesk
-Mini HelpDesk — система обліку заявок технічної підтримки з AI-асистентом.
+# Mini HelpDesk
+
+Навчальний локальний REST-сервіс для обліку заявок технічної підтримки. Адаптація Mini Issue Tracker зі збереженням контракту ЛР1. ЛР2 реалізує FR-01–FR-07; AI-рекомендації FR-08 залишено для наступного етапу.
+
+## Середовище та запуск
+
+Перевірене студентом середовище: Windows, Python 3.13.5, FastAPI 0.170.2, Uvicorn 0.58.0, pytest 9.2.0, Ruff 0.17.8. Повний перелік фактичних залежностей — `requirements-lock.txt`.
+
+Із кореня репозиторію (Windows CMD):
+
+```cmd
+python -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install -r requirements-lock.txt
+python -m uvicorn app.main:app --host 127.0.0.1
+```
+
+Swagger: http://127.0.0.1:8000/docs. Перевірка запуску: http://127.0.0.1:8000/health.
+
+## Приклад API
+
+У Swagger розгорнути `POST /issues`, натиснути Try it out, передати `{"title":"Login problem","priority":"high"}` та Execute. Очікується 201 і повна заявка зі статусом OPEN. Отримати відкриті заявки високого пріоритету можна через `GET /issues?status=OPEN&priority=high`. Повний контракт: [docs/api-contract.md](docs/api-contract.md).
+
+## Перевірки
+
+```cmd
+python -m pytest -q
+python -m ruff check app tests --select E4,E7,E9,F,I
+```
+
+На ПК студента: 98 passed, 1 warning in 3.59s; Ruff — All checks passed! Попередження Starlette стосується застарілого використання httpx у TestClient; залежності не змінювалися. Тести створюють тимчасові БД через `tmp_path`; локальна робоча БД — `data/app.db`.
+
+Для демонстрації з запущеним сервером у другому CMD виконати `python LR2_demo.py prepare`, перезапустити сервер і виконати `python LR2_demo.py verify`. Скрипт додає синтетичні заявки, а не видаляє наявні. Лог: `docs/demo-lr2.txt`; стан демонстрації — локально у `data/`.
+
+## Документація та версії
+
+- [Вимоги](docs/requirements.md), [архітектура](docs/architecture.md), [API](docs/api-contract.md), [простежуваність](docs/traceability.csv).
+- [Звіт ЛР2](docs/lab-02.md), [AI-журнал](docs/ai-log.md), [протокол експерименту](docs/experiment-lr2.csv).
+- [Skill v1](.agents/skills/tracker-slice/SKILL.md); v0 — тег `lab02-skill-v0`, первинний патч — `lab02-ai-draft`.
+
+Навчальні обмеження: лише локальний запуск, без автентифікації, окремого frontend, видалення, хмари й LLM-інтеграції. Не публікувати БД, .venv, архіви, ключі чи реальні дані. Режим AI — звичайний чат; автоматичний вибір Skill не перевірявся. Незалежне командне рев’ю та повноцінне порівняння AI/no-AI не проведено.

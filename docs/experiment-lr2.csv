@@ -1,0 +1,3 @@
+﻿Task,Executor,Planned mode,Actual mode,Skill activity,Total time,First observed check,Final check,Revisions,AI tool/model,AI requests/quota,Notes
+matches_status,Савченко Єгор + AI,no-AI,AI-assisted after initial attempt,manual help; auto selection N/A,N/A,ImportError; no assertions executed,3/3 direct assertions; final suite passed,Function added after AI supplied code; exact count N/A,ChatGPT / UI model not recorded,N/A,No valid independent no-AI result
+matches_priority,ChatGPT; integrated by Савченко Єгор,AI,AI-assisted,manual slice D context; auto selection N/A,N/A,Not separately recorded before integration,Final parameterized predicate tests passed; final suite 98/98,N/A,ChatGPT / UI model not recorded,N/A,Sequential; no comparison of elapsed times
